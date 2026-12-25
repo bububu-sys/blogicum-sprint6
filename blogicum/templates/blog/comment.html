@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if deleting %}Удаление комментария{% else %}Редактирование комментария{% endif %}{% endblock %}
+{% block content %}
+  {% if deleting %}
+    <h1>Удалить комментарий?</h1>
+    <p>{{ comment.text|linebreaksbr }}</p>
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger">Удалить</button>
+      <a class="btn btn-link" href="{% url 'blog:post_detail' post.id %}">Отмена</a>
+    </form>
+  {% else %}
+    <h1>Редактировать комментарий</h1>
+    {% include "includes/form.html" with button="Сохранить" %}
+  {% endif %}
+{% endblock %}

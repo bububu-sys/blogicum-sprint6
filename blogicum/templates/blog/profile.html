@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Профиль @{{ profile.username }}{% endblock %}
+{% block content %}
+  <h1>Профиль @{{ profile.username }}</h1>
+  {% if profile.get_full_name %}<p>{{ profile.get_full_name }}</p>{% endif %}
+  <p>Зарегистрирован {{ profile.date_joined|date:"d E Y" }}</p>
+  {% if user == profile %}
+    <p><a href="{% url 'blog:edit_profile' %}">Редактировать профиль</a> ·
+       <a href="{% url 'password_change' %}">Изменить пароль</a></p>
+  {% endif %}
+  <h2>Публикации</h2>
+  {% for post in post_list %}
+    <article class="mb-4">{% include "includes/post_card.html" %}</article>
+  {% empty %}
+    <p>Пока нет публикаций.</p>
+  {% endfor %}
+  {% include "includes/paginator.html" %}
+{% endblock %}

@@ -1,0 +1,6 @@
+<form class="blog-form" method="post"{% if action %} action="{{ action }}"{% endif %}{% if multipart %} enctype="multipart/form-data"{% endif %}>
+  {% csrf_token %}
+  {{ form.as_p }}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <button class="btn btn-primary" type="submit">{{ button }}</button>
+</form>
